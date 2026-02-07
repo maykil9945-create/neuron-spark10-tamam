@@ -7,6 +7,7 @@ import {
   updateProfile
 } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '@/firebase';
+import { clearUserData } from '@/lib/storage';
 
 const AuthContext = createContext({});
 
@@ -23,6 +24,7 @@ export function AuthProvider({ children }) {
     setFirebaseConfigured(configured);
     
     if (!configured) {
+      console.error('Firebase yapılandırması eksik. Lütfen .env dosyasını kontrol edin.');
       setLoading(false);
       return;
     }
@@ -69,6 +71,20 @@ export function AuthProvider({ children }) {
     if (!firebaseConfigured || !auth) {
       return;
     }
+    
+    // Clear all localStorage data before signing out
+    const userId = localStorage.getItem('userId');
+    if (userId) {
+      // Clear user-specific data
+      clearUserData();
+    }
+    
+    // Clear all auth-related localStorage keys
+    localStorage.removeItem('userId');
+    localStorage.removeItem('profileId');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('currentRoomId');
+    localStorage.removeItem('currentUserId');
     
     return signOut(auth);
   };

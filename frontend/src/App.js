@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -19,21 +18,7 @@ export const API = process.env.REACT_APP_BACKEND_URL
   ? `${process.env.REACT_APP_BACKEND_URL}/api`
   : "/api";
 
-// Initialize userId on app load
-const initializeUserId = () => {
-  let userId = localStorage.getItem("userId");
-  if (!userId) {
-    userId = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    localStorage.setItem("userId", userId);
-  }
-  return userId;
-};
-
 function App() {
-  useEffect(() => {
-    initializeUserId();
-  }, []);
-
   return (
     <div className="App min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
       <AuthProvider>
